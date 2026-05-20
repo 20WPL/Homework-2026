@@ -1,7 +1,7 @@
 # 基于随机森林模型的土壤 pH 预测方法的可重复性评估
 ##小组成员重复提交
 ## 一、小组信息
-- 小组成员：吴沛林@ 2025303110052，[@20WPL](https://github.com/20WPL) [@2025WL](https://github.com/2025WL)
+- 小组成员：吴沛林 2025303110052，[@20WPL](https://github.com/20WPL) 吴蕾 2025303120081[@2025WL](https://github.com/2025WL)
 - 仓库地址·：[Homework-2026](https://github.com/20WPL/Homework-2026)
 ## 二、评估对象信息
 - 项目标题：《Soil Analysis: Predict soil fertility and get actionable nutrient improvement tips》
