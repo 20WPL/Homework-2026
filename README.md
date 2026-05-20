@@ -13,21 +13,38 @@
 - Python 3.8 与常见数据分析库（pandas、scikit-learn、matplotlib）  
 - R 环境可通过 `randomForest` 包实现同样逻辑  
 - 依赖均为开源库，跨平台运行无冲突  
-- ⚠️ 未提供一键式环境配置文件（如 requirements.txt），需手动安装依赖  
+- 未提供一键式环境配置文件（如 requirements.txt），需手动安装依赖  
 ### 2. 代码与流程可重复性评估
-仓库提供了完整的脚本与数据，分析流程清晰：数据清洗与预处理（缺失值处理、标准化），随机森林模型训练与参数设置（ntree=500，mtry=2），模型评估（均方误差、R²），代码有基础注释，逻辑链路与论文描述一致；但部分绘图参数未完全标注，需要结合脚本进行微调。
+- 提供完整脚本与数据，流程清晰：数据清洗 → 随机森林建模 → 模型评估  
+- 参数设置明确：`ntree=500, mtry=2`  
+- 代码有基础注释，逻辑与论文一致  
+- 部分绘图参数未完全标注，需要结合脚本微调  
 ### 3. 结果可重复性评估
-基于仓库提供的数据与脚本，可以完整复现核心结果：土壤 pH 的预测值与实测值高度一致，均方误差与论文结果相符。随机森林模型识别出 N、P、K 三个养分对 pH 的主要影响。可视化结果（预测 vs 实测散点图、变量重要性图）与论文展示一致。仅在图表配色与刻度细节上存在微小差异，不影响结论。
+- 核心结果可复现：预测值与实测值高度一致  
+- RMSE 与 R² 与论文结果相符  
+- 可视化结果（散点图、变量重要性图）与论文一致  
+- 图表配色与刻度细节略有差异，不影响结论 
 ## 四、环境要求
 - R >= 4.2
 - R 包：randomForest, ggplot2
 ## 五、复现过程
-### 1.数据清洗与整合（01_clean.R）
-从仓库 dataraw/soil_data.csv 导入土壤养分与 pH 数据。使用 na.omit() 剔除缺失值，保证数据完整性。对数值型变量（N、P、K、pH）进行基本统计描述，检查异常值。整合为标准数据框 soil，并设置随机种子 set.seed(123)，确保结果可复现。
-### 2.随机森林建模与评估（02_model.R）
-加载 randomForest 包，构建以 pH 为因变量、N/P/K 为自变量的模型。设置参数 ntree=500，mtry=2，并保存模型对象至 results/rf_model.rds。使用交叉验证评估模型性能，计算 RMSE 与 R²，验证预测精度。提取变量重要性指标，识别 N、P、K 对 pH 的主要影响。
-### 3.结果可视化（03_plot.R）
-使用 ggplot2 绘制预测值与实测值的散点图，并添加 1:1 参考线。输出预测结果至 results/ph_prediction.csv。绘制变量重要性图（varImpPlot()），保存为 results/ph_importance.png。生成土壤 pH 空间分布图，保存为 results/ph_distribution.png，直观展示预测结果的空间格局。
+### 1. 数据清洗与整合（scripts/01_clean.R）
+- 导入 `dataraw/soil_data.csv`  
+- 使用 `na.omit()` 剔除缺失值  
+- 对 N、P、K、pH 进行统计描述，检查异常值  
+- 设置随机种子 `set.seed(123)` 保证复现性 
+### 2. 随机森林建模与评估（scripts/02_model.R）
+- 加载 `randomForest` 包  
+- 构建模型：因变量 pH，自变量 N/P/K  
+- 参数：`ntree=500, mtry=2`  
+- 保存模型对象至 `results/rf_model.rds`  
+- 使用交叉验证评估性能，计算 RMSE 与 R²  
+- 提取变量重要性指标
+### 3. 结果可视化（scripts/03_plot.R）
+- 使用 `ggplot2` 绘制预测值 vs 实测值散点图，添加 1:1 参考线  
+- 输出预测结果至 `results/ph_prediction.csv`  
+- 绘制变量重要性图 `results/ph_importance.png`  
+- 生成土壤 pH 空间分布图 `results/ph_distribution.png` 
 ## 六、复现结果展示
 复现过程中成功生成了以下结果文件：
 - ph_prediction.csv：包含每个样本的预测 pH 值与实测值对照。
